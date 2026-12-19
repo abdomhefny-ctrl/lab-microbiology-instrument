@@ -428,4 +428,33 @@ const counter = document.getElementById("counter");
 const bar = document.getElementById("bar");
 let timer = null, idx = 0;
 
-function showScene(i
+function showScene(i){
+  const s = scenes[i];
+  icon.textContent = s.icon;
+  badge.textContent = s.badge;
+  sceneEn.textContent = s.en;
+  sceneAr.textContent = s.ar;
+  counter.textContent = `${i + 1} / ${scenes.length}`;
+  bar.style.width = ((i + 1) / scenes.length * 100) + "%";
+}
+
+btn.addEventListener("click", () => {
+  if (timer) { clearInterval(timer); timer = null; btn.textContent = "▶ Resume"; return; }
+  if (idx >= scenes.length) idx = 0;
+  btn.textContent = "⏸ Pause";
+  showScene(idx++);
+  timer = setInterval(() => {
+    if (idx >= scenes.length) { clearInterval(timer); timer = null; btn.textContent = "↻ Replay"; return; }
+    showScene(idx++);
+  }, 3600);
+});
+
+const qrImg = document.getElementById("qrImg");
+if (location.protocol === "http:" || location.protocol === "https:") {
+  qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=" + encodeURIComponent(location.href);
+} else {
+  qrImg.style.display = "none";
+}
+</script>
+</body>
+</html>
